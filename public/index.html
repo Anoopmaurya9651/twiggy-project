@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twiggy — Good food, delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Twiggy home">
+      <span class="brand-mark">t</span>
+      <span>twiggy</span>
+    </a>
+    <button class="location" id="locationButton" type="button">
+      <span class="location-dot"></span>
+      <span><small>Delivering to</small><strong id="locationLabel">Bengaluru</strong></span>
+      <span class="chevron">⌄</span>
+    </button>
+    <div class="nav-actions">
+      <button class="icon-button" type="button" aria-label="Search" id="focusSearch">⌕</button>
+      <button class="icon-button" type="button" aria-label="Offers">%</button>
+      <button class="icon-button" type="button" aria-label="Profile">○</button>
+      <button class="cart-button" id="cartButton" type="button">
+        <span class="cart-icon">♧</span>
+        <span>Cart</span>
+        <b id="cartCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WHAT'S FOR DINNER?</p>
+        <h1>Good food.<br><em>Great mood.</em></h1>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search for restaurants or dishes" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="leaf leaf-one"></div>
+        <div class="leaf leaf-two"></div>
+        <div class="dish bowl">
+          <div class="dish-inner"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cuisines" aria-labelledby="cuisineTitle">
+      <div class="section-heading">
+        <div><p>EXPLORE THE CITY</p><h2 id="cuisineTitle">Cuisines you love</h2></div>
+        <div class="arrow-buttons"><button type="button" id="prevCuisine">‹</button><button type="button" id="nextCuisine">›</button></div>
+      </div>
+      <div class="cuisine-row" id="cuisineRow"></div>
+    </section>
+
+    <section class="restaurants" aria-labelledby="restaurantTitle">
+      <div class="section-heading">
+        <div><p>TOP PICKS</p><h2 id="restaurantTitle">Restaurants near you</h2></div>
+        <button class="filter-button" type="button" id="openFilters">⚙ <span>Filters</span></button>
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="open">Open now</button>
+        <button type="button" class="chip" data-filter="veg">Veg friendly</button>
+        <button type="button" class="chip" data-filter="top">Top rated</button>
+      </div>
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-header"><div><p>YOUR ORDER</p><h2>Cart</h2></div><button type="button" id="closeCart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>To pay</span><strong id="cartTotal">₹0</strong></div>
+      <button class="checkout-button" id="checkoutButton" type="button">Review &amp; confirm</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <dialog id="menuDialog">
+    <button class="dialog-close" id="closeMenu" type="button">×</button>
+    <div id="menuContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
